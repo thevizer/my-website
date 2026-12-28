@@ -1,16 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-75M3EK7TCN"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-75M3EK7TCN');
-</script>
 <!-- skill:chrome -->
 <style>
 /* Credit line — bottom-right */
@@ -61,7 +51,7 @@
         var credit = document.createElement('div');
         credit.className = 'design-ui-credit';
         credit.setAttribute('aria-hidden', 'true');
-        credit.innerHTML = '\u{1F49C} by facelesskapp';
+        credit.innerHTML = '\u{1F49C} by ClickUp Brain';
         document.body.appendChild(credit);
 
         var timer = null;
@@ -107,23 +97,23 @@ gtag('config', 'G-75M3EK7TCN');
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
 <meta name="theme-color" content="#0d0b0f" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f7f5f2" media="(prefers-color-scheme: light)">
-<title>Asian TitsTok</title>
-<meta name="description" content="Asian TitsTok — a curated 18+ gallery of livestream and social clips. Latest posts auto-updated from X (@asiantitstok).">
+<title>Asian TitsTok · Live streams, latest clips &amp; creator highlights</title>
+<meta name="description" content="Asian TitsTok: a curated 18+ gallery of livestream and social clips. Watch creators live on Kick and Twitch, catch the newest uploads, and browse highlights. Auto-updated.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="rating" content="adult">
 <link rel="canonical" href="https://asiantitstok.com/">
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Asian TitsTok">
-<meta property="og:title" content="Asian TitsTok">
-<meta property="og:description" content="A curated 18+ gallery — latest posts auto-updated from X.">
+<meta property="og:title" content="Asian TitsTok · Live now &amp; latest clips">
+<meta property="og:description" content="Live Kick and Twitch streams, the newest uploads, and creator highlights. 18+.">
 <meta property="og:url" content="https://asiantitstok.com/">
 <meta property="og:image" content="https://i.postimg.cc/4d0MrQ1X/11.jpg">
 <!-- Twitter / X card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@asiantitstok">
-<meta name="twitter:title" content="Asian TitsTok">
-<meta name="twitter:description" content="A curated 18+ gallery — latest posts auto-updated from X.">
+<meta name="twitter:title" content="Asian TitsTok · Live now &amp; latest clips">
+<meta name="twitter:description" content="Live Kick and Twitch streams, the newest uploads, and creator highlights. 18+.">
 <meta name="twitter:image" content="https://i.postimg.cc/4d0MrQ1X/11.jpg">
 <!-- Favicon (inline, no extra request) -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230d0b0f' stroke='%23c9a96e' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23c9a96e'/%3E%3C/svg%3E">
@@ -1122,15 +1112,6 @@ h1, h2, h3, .section-heading { font-family: 'Cormorant Garamond', serif; }
 }
 .lb-viewx:hover { background: var(--gold-soft); border-color: var(--gold); }
 
-/* ===== FILLABLE VIDEO SLOTS ===== */
-.video-slot .video-embed.empty { border: 1px dashed var(--border-glow); background: var(--surface); }
-[data-theme="light"] .video-slot .video-embed.empty { background: var(--surface-raised); }
-.video-slot .slot-hint {
-  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-  font-family: 'Cormorant Garamond', serif; color: var(--gold-dim);
-  font-size: 1.05rem; letter-spacing: 0.08em; opacity: 0.7;
-}
-.video-slot:hover .slot-hint { opacity: 1; color: var(--gold); }
 
 /* ===== FOOTER: copyright / disclaimer / DMCA ===== */
 .site-footer { align-items: flex-start; }
@@ -1146,6 +1127,248 @@ h1, h2, h3, .section-heading { font-family: 'Cormorant Garamond', serif; }
 .footer-legal a { color: var(--gold-dim); }
 .footer-legal a:hover { color: var(--gold); }
 a.x-post-card { text-decoration: none; color: inherit; }
+
+/* ===================================================================
+   LIVE + LATEST + NAV (added)
+   =================================================================== */
+.page-nav {
+  position: sticky; top: 0; z-index: 400;
+  background: var(--bg-alpha);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition-theme), border-color var(--transition-theme);
+}
+.page-nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 40px);
+  padding-right: max(72px, clamp(16px, 4vw, 40px));
+  display: flex; align-items: center; gap: clamp(14px, 3vw, 28px);
+  overflow-x: auto; scrollbar-width: none; min-height: 52px;
+}
+.page-nav-inner::-webkit-scrollbar { display: none; }
+.page-nav a {
+  color: var(--text-secondary); text-decoration: none; white-space: nowrap;
+  font-size: 0.8125rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500;
+  padding: 14px 0; display: inline-flex; align-items: center; gap: 8px;
+  transition: color 0.2s;
+}
+.page-nav a:hover, .page-nav a.current { color: var(--gold); }
+.nav-live-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--text-tertiary); display: inline-block;
+}
+.is-live .nav-live-dot, .nav-live-dot.on { background: oklch(64% 0.22 25); box-shadow: 0 0 0 0 oklch(64% 0.22 25 / 0.6); animation: liveBreath 2.4s ease-out infinite; }
+@keyframes liveBreath {
+  0% { box-shadow: 0 0 0 0 oklch(64% 0.22 25 / 0.55); }
+  70% { box-shadow: 0 0 0 8px oklch(64% 0.22 25 / 0); }
+  100% { box-shadow: 0 0 0 0 oklch(64% 0.22 25 / 0); }
+}
+
+.live-section, .latest-section {
+  position: relative; z-index: 1;
+  padding: clamp(36px, 5vw, 56px) clamp(16px, 4vw, 40px);
+  border-bottom: 1px solid var(--border);
+  scroll-margin-top: 52px;
+}
+.live-inner, .latest-inner { max-width: 1200px; margin: 0 auto; }
+.block-head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap; margin-bottom: clamp(18px, 3vw, 28px);
+}
+.block-head h2 {
+  font-size: clamp(1.5rem, 3.4vw, 2.5rem); font-weight: 400;
+  letter-spacing: -0.02em; line-height: 1.1; text-wrap: balance;
+  max-width: 28ch; overflow-wrap: anywhere;
+}
+.block-sub {
+  margin-top: 8px; font-size: 0.875rem; color: var(--text-secondary);
+  font-weight: 300; letter-spacing: 0.01em; font-variant-numeric: tabular-nums;
+}
+.block-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.status-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface);
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text-secondary); white-space: nowrap;
+}
+.status-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-tertiary); }
+.status-pill[data-state="live"] { color: oklch(72% 0.19 25); border-color: oklch(64% 0.22 25 / 0.45); background: oklch(64% 0.22 25 / 0.08); }
+.status-pill[data-state="live"] .dot { background: oklch(64% 0.22 25); animation: liveBreath 2.4s ease-out infinite; }
+.status-pill[data-state="offline"] .dot { background: var(--text-tertiary); }
+.status-pill[data-state="unknown"] .dot { background: var(--gold-dim); }
+
+.live-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: clamp(14px, 2vw, 20px); align-items: start; }
+.live-frame {
+  position: relative; width: 100%; aspect-ratio: 16 / 9;
+  border-radius: 10px; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--border);
+  box-shadow: 0 1px 2px var(--card-shadow), 0 24px 60px var(--card-shadow);
+}
+.live-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.live-frame .frame-msg {
+  position: absolute; inset: 0; display: flex; flex-direction: column; gap: 14px;
+  align-items: center; justify-content: center; text-align: center; padding: 24px;
+  color: var(--text-secondary); font-size: 0.9375rem;
+}
+.live-caption {
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  margin-top: 12px; font-size: 0.8125rem; color: var(--text-tertiary);
+}
+.live-caption a { color: var(--gold-dim); text-decoration: none; }
+.live-caption a:hover { color: var(--gold); }
+
+.live-roster {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 8px; display: flex; flex-direction: column;
+}
+.roster-title {
+  font-family: 'Inter', sans-serif; font-size: 0.6875rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-tertiary);
+  padding: 10px 10px 6px;
+}
+.roster-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.roster-item {
+  display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 10px; align-items: center;
+  padding: 10px; border-radius: 6px; transition: background 0.2s;
+}
+.roster-item:hover, .roster-item.selected { background: var(--surface-raised); }
+.roster-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--gold);
+  border: 1px solid var(--gold-dim); position: relative;
+}
+.roster-item.live .roster-avatar::after {
+  content: ''; position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px;
+  border-radius: 50%; background: oklch(64% 0.22 25); border: 2px solid var(--surface);
+}
+.roster-name { font-size: 0.875rem; font-weight: 500; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.roster-line { font-size: 0.75rem; color: var(--text-tertiary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.roster-chips { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+.chip {
+  font: inherit; font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.04em;
+  padding: 4px 9px; border-radius: 999px; border: 1px solid var(--border);
+  background: transparent; color: var(--text-secondary); text-decoration: none;
+  display: inline-flex; align-items: center; gap: 5px; min-height: 26px;
+  transition: border-color 0.2s, color 0.2s, background 0.2s, transform 0.15s;
+}
+.chip:hover { border-color: var(--gold-dim); color: var(--gold); }
+.chip:active { transform: scale(0.96); }
+.chip.on { border-color: var(--gold-dim); color: var(--gold); background: var(--gold-soft); }
+.chip.live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: oklch(64% 0.22 25); }
+.roster-note { font-size: 0.6875rem; color: var(--text-tertiary); padding: 10px; line-height: 1.5; }
+
+.platforms {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px;
+  margin-top: clamp(18px, 3vw, 28px);
+  background: var(--border); border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+}
+.platform { background: var(--surface); padding: 18px 20px; }
+.platform h3 { font-family: 'Inter', sans-serif; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.02em; display: flex; align-items: center; gap: 8px; }
+.platform p { margin-top: 6px; font-size: 0.8125rem; color: var(--text-tertiary); line-height: 1.55; }
+.platform .tag { font-size: 0.625rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 7px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-secondary); }
+.platform .tag.yes { color: var(--gold); border-color: var(--gold-dim); }
+
+.latest-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(14px, 2vw, 20px); align-items: start; }
+.latest-feature .video-embed { aspect-ratio: 16 / 9; }
+.latest-list { display: flex; flex-direction: column; gap: 10px; }
+.latest-item {
+  display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; align-items: center;
+  padding: 8px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface);
+  text-align: left; font: inherit; color: inherit; width: 100%;
+  transition: border-color 0.25s, transform 0.25s var(--ease-out-expo), background 0.25s;
+}
+.latest-item:hover { border-color: var(--border-glow); transform: translateY(-2px); }
+.latest-item:active { transform: scale(0.98); }
+.latest-item.current { border-color: var(--gold-dim); background: var(--surface-raised); }
+.latest-item img { width: 120px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 5px; display: block; background: var(--surface-raised); }
+.latest-item strong { display: block; font-size: 0.8125rem; font-weight: 500; line-height: 1.35; color: var(--text-primary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.latest-item span { display: block; margin-top: 4px; font-size: 0.6875rem; color: var(--text-tertiary); letter-spacing: 0.02em; }
+.new-badge { font-size: 0.625rem; font-weight: 700; letter-spacing: 0.1em; color: var(--gold); margin-right: 6px; }
+
+
+.tab .tab-live { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: oklch(64% 0.22 25); margin-left: 7px; vertical-align: middle; animation: liveBreath 2.4s ease-out infinite; }
+.video-card.auto-added .video-meta h3::before { content: 'NEW  '; color: var(--gold); font-family: 'Inter', sans-serif; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.1em; vertical-align: middle; }
+
+
+/* ===== SHORTS ===== */
+.shorts-section { position: relative; z-index: 1; padding: clamp(36px, 5vw, 56px) clamp(16px, 4vw, 40px); border-bottom: 1px solid var(--border); }
+.shorts-section[hidden] { display: none; }
+.shorts-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 6px; }
+.shorts-track::-webkit-scrollbar { display: none; }
+.short-card { flex: 0 0 auto; width: clamp(180px, 22vw, 240px); scroll-snap-align: start; }
+.short-embed { position: relative; aspect-ratio: 9 / 16; border-radius: 10px; overflow: hidden; background: var(--surface); border: 1px solid var(--border); transition: border-color 0.3s, transform 0.4s var(--ease-out-expo); }
+.short-card:hover .short-embed { border-color: var(--border-glow); transform: translateY(-4px); }
+.short-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.short-title { margin-top: 8px; font-size: 0.75rem; color: var(--text-secondary); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ===== FEATURED BOOK ===== */
+.book-wrap { position: relative; z-index: 1; max-width: 1200px; margin: 28px auto 0; padding: 0 clamp(16px, 4vw, 40px); }
+.book-feature {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(20px, 4vw, 40px); align-items: center;
+  padding: clamp(20px, 3vw, 32px); border-radius: 12px;
+  background: linear-gradient(120deg, var(--surface) 0%, var(--surface-raised) 100%);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 2px var(--card-shadow), 0 18px 50px var(--card-shadow);
+}
+.book-cover {
+  position: relative; width: clamp(120px, 16vw, 168px); aspect-ratio: 2 / 3;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+  gap: 6px; padding: 18px 12px; text-decoration: none; overflow: hidden;
+  border-radius: 3px 8px 8px 3px;
+  background: linear-gradient(160deg, oklch(18% 0.03 320) 0%, oklch(8% 0.015 320) 100%);
+  color: oklch(82% 0.12 75);
+  box-shadow: inset 6px 0 8px -4px oklch(0% 0 0 / 0.6), inset 7px 0 0 -6px oklch(80% 0.12 75 / 0.35),
+              0 2px 3px oklch(0% 0 0 / 0.45), 0 16px 36px oklch(0% 0 0 / 0.45);
+  transform: perspective(700px) rotateY(-10deg);
+  transition: transform 0.6s var(--ease-out-expo);
+}
+.book-cover:hover { transform: perspective(700px) rotateY(0deg) translateY(-3px); }
+.book-cover::after {
+  content: ''; position: absolute; inset: -40% auto -40% -60%; width: 40%;
+  background: linear-gradient(90deg, transparent, oklch(100% 0 0 / 0.08), transparent);
+  transform: skewX(-18deg); animation: bookSheen 7s ease-in-out infinite;
+}
+@keyframes bookSheen { 0%, 70% { left: -60%; } 100% { left: 130%; } }
+.bc-rule { width: 28px; height: 1px; background: oklch(80% 0.12 75 / 0.6); margin-bottom: 4px; }
+.bc-year { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.9rem, 3vw, 2.4rem); font-weight: 600; line-height: 1; letter-spacing: 0.02em; font-variant-numeric: lining-nums; }
+.bc-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(0.95rem, 1.5vw, 1.15rem); letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.15; }
+.bc-sub { font-size: 0.5625rem; letter-spacing: 0.06em; color: oklch(70% 0.03 75); line-height: 1.35; max-width: 16ch; }
+.bc-author { margin-top: 10px; font-size: 0.5625rem; letter-spacing: 0.2em; text-transform: uppercase; color: oklch(64% 0.05 75); }
+.book-kicker { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-dim); }
+.book-copy h2 { margin-top: 6px; font-size: clamp(1.4rem, 3vw, 2.1rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.12; text-wrap: balance; }
+.book-hook { margin-top: 10px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(1.05rem, 1.8vw, 1.25rem); color: var(--gold); line-height: 1.35; }
+.book-blurb { margin-top: 8px; font-size: 0.9375rem; color: var(--text-secondary); font-weight: 300; max-width: 62ch; line-height: 1.6; }
+.book-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: 0.75rem; color: var(--text-tertiary); letter-spacing: 0.02em; }
+.book-meta span + span::before { content: '·'; margin-right: 16px; color: var(--text-tertiary); }
+.book-cta { margin-top: 16px; }
+.book-strip-wrap { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px) 8px; }
+.book-strip { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.book-strip-cover { flex: 0 0 auto; width: 34px; height: 50px; border-radius: 2px 4px 4px 2px; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 0.8rem; font-weight: 600; color: oklch(82% 0.12 75); background: linear-gradient(160deg, oklch(18% 0.03 320), oklch(8% 0.015 320)); box-shadow: inset 3px 0 4px -2px oklch(0% 0 0 / 0.6), 0 4px 10px oklch(0% 0 0 / 0.35); }
+.book-strip-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.book-strip-text strong { font-size: 0.875rem; font-weight: 500; }
+.book-strip-text span { font-size: 0.75rem; color: var(--text-tertiary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 640px) {
+  .book-feature { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .book-meta { justify-content: center; }
+  .book-cover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .book-cover::after { animation: none; } .book-cover { transition: none; } }
+
+@media (max-width: 900px) {
+  .live-layout, .latest-layout { grid-template-columns: 1fr; }
+  .platforms { grid-template-columns: 1fr; }
+}
+@media (min-width: 720px) { .live-frame { min-height: 300px; } }
+@media (max-width: 480px) {
+  .latest-item { grid-template-columns: 96px minmax(0, 1fr); }
+  .latest-item img { width: 96px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-live-dot, .status-pill .dot, .tab .tab-live { animation: none !important; }
+}
 </style>
 </head>
 <body>
@@ -1164,7 +1387,33 @@ a.x-post-card { text-decoration: none; color: inherit; }
     counterNamespace: 'asiantitstok.com', // view-counter bucket — keep this stable to keep the number
     counterKey: 'views',
     counterPollMs: 20 * 1000,             // refresh the live view number every 20s (0 = off)
-    hideEmptyVideos: false                 // remove unfinished "about:blank" video slots
+    hideEmptyVideos: false,                // remove unfinished "about:blank" video slots
+
+    /* ---------- LIVE STREAMS (Kick / Twitch) ----------
+       Add one line per creator. Leave a platform '' if they don't use it.
+       tab = the id of their video tab below, so the tab gets a red LIVE dot. */
+    streamers: [
+      { name: 'viptoriaa', kick: 'viptoriaa', twitch: '', tab: 'viptoriaa' }
+    ],
+    // Your Cloudflare Worker URL (see worker.js). '' = players still load, but live
+    // status, stream titles and viewer counts show as "Status unavailable".
+    liveApiUrl: '',                       // e.g. 'https://live.YOURNAME.workers.dev'
+    liveRefreshMs: 60 * 1000,             // re-check live status every 60s
+    twitchParents: ['asiantitstok.com', 'www.asiantitstok.com'], // Twitch embed rule: list every domain
+
+    /* ---------- LATEST VIDEO (auto) ----------
+       With liveApiUrl set, the Worker reads your YouTube channel's public feed and the newest
+       upload becomes the featured video, fills empty slots, and sets the page headings.
+       Without it, the first Featured video below is used. */
+    youtubeChannelUrl: 'https://www.youtube.com/@theSGKnight',
+    autoFillSlots: true,                  // drop new uploads into empty "+ Add video" slots
+    latestRefreshMs: 15 * 60 * 1000,      // re-check for new uploads every 15 min
+
+    /* ---------- YOUTUBE SHORTS ----------
+       With liveApiUrl set, new Shorts from your channel show up by themselves.
+       You can also pin Shorts here: the ID is the part after /shorts/ in the link,
+       e.g. shorts: ['abcDEF12345', { id: 'xyz98765432', title: 'My title' }] */
+    shorts: []
   };
 </script>
 
@@ -1236,6 +1485,17 @@ a.x-post-card { text-decoration: none; color: inherit; }
   </div>
 </nav>
 
+<!-- PAGE NAV -->
+<nav class="page-nav" aria-label="Sections">
+  <div class="page-nav-inner">
+    <a href="#live" id="navLive"><span class="nav-live-dot" id="navLiveDot" aria-hidden="true"></span>Live</a>
+    <a href="#latest">Latest</a>
+    <a href="#posts">Posts</a>
+    <a href="#videos">Videos</a>
+    <a href="#dmca">About &amp; DMCA</a>
+  </div>
+</nav>
+
 <!-- STATS -->
 <section class="stats-section">
   <div class="stats-inner">
@@ -1258,8 +1518,77 @@ a.x-post-card { text-decoration: none; color: inherit; }
   </div>
 </section>
 
+<!-- LIVE NOW -->
+<section class="live-section" id="live" aria-labelledby="liveHeading">
+  <div class="live-inner">
+    <div class="block-head">
+      <div>
+        <h2 id="liveHeading">viptoriaa on Kick</h2>
+        <p class="block-sub" id="liveSub">Live player below. It plays automatically whenever the stream is on.</p>
+      </div>
+      <div class="block-actions">
+        <span class="status-pill" id="liveStatus" data-state="unknown"><span class="dot"></span><span id="liveStatusText">Checking</span></span>
+        <a class="kofi-btn" id="liveOpen" href="https://kick.com/viptoriaa" target="_blank" rel="noopener noreferrer">Open on Kick ↗</a>
+      </div>
+    </div>
+    <div class="live-layout">
+      <div>
+        <div class="live-frame" id="livePlayer"></div>
+        <div class="live-caption"><span id="liveChecked">Live status updates every minute.</span><span>Streams play through the official Kick and Twitch players.</span></div>
+      </div>
+      <aside class="live-roster" aria-label="Creators">
+        <div class="roster-title">Creators</div>
+        <ul class="roster-list" id="liveRoster"></ul>
+        <p class="roster-note">Pick a platform to switch the player.</p>
+      </aside>
+    </div>
+    <div class="platforms">
+      <div class="platform"><h3>Kick <span class="tag yes">Plays here</span></h3><p>Live player on this page, plus live status, stream title and viewer count.</p></div>
+      <div class="platform"><h3>Twitch <span class="tag yes">Plays here</span></h3><p>Same as Kick. Add a creator's Twitch name in the config to switch it on.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LATEST UPLOAD -->
+<section class="latest-section" id="latest" aria-labelledby="latestHeading">
+  <div class="latest-inner">
+    <div class="block-head">
+      <div>
+        <h2 id="latestHeading">Latest upload</h2>
+        <p class="block-sub" id="latestSub">The newest video, picked automatically.</p>
+      </div>
+      <div class="block-actions">
+        <a class="kofi-btn" id="latestChannel" href="https://www.youtube.com/@theSGKnight" target="_blank" rel="noopener noreferrer">More on YouTube ↗</a>
+      </div>
+    </div>
+    <div class="latest-layout">
+      <div class="video-card latest-feature">
+        <div class="video-embed" id="latestPlayer"></div>
+        <div class="video-meta"><h3 id="latestTitle">Loading…</h3><p id="latestMeta"></p></div>
+      </div>
+      <div class="latest-list" id="latestList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- YOUTUBE SHORTS (shows only when there are Shorts to play) -->
+<section class="shorts-section" id="shortsSection" hidden aria-labelledby="shortsHeading">
+  <div class="latest-inner">
+    <div class="block-head">
+      <div>
+        <h2 id="shortsHeading">Shorts</h2>
+        <p class="block-sub">Quick clips, newest first. Swipe for more.</p>
+      </div>
+      <div class="block-actions">
+        <a class="kofi-btn" href="https://www.youtube.com/@theSGKnight/shorts" target="_blank" rel="noopener noreferrer">All Shorts ↗</a>
+      </div>
+    </div>
+    <div class="shorts-track" id="shortsTrack"></div>
+  </div>
+</section>
+
 <!-- X GALLERY -->
-<section class="x-feed-section">
+<section class="x-feed-section" id="posts">
   <div class="x-feed-header">
     <h2>
       <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
@@ -1284,35 +1613,35 @@ a.x-post-card { text-decoration: none; color: inherit; }
   -->
   <div class="x-carousel-track" id="xCarousel">
     <a class="x-post-card" href="https://x.com/asiantitstok" target="_blank" rel="noopener noreferrer" aria-label="Latest post">
-      <img src="https://pbs.twimg.com/media/GcPWaxsasAASNK1?format=png&name=small" alt="Latest post" loading="lazy" decoding="async">
+      <img src="https://i.postimg.cc/4d0MrQ1X/11.jpg" alt="Latest post" loading="lazy" decoding="async">
       <div class="x-post-overlay"><span class="post-date">Jul 5, 2026</span><span class="post-likes"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> 142</span></div>
     </a>
     <a class="x-post-card" href="https://x.com/asiantitstok" target="_blank" rel="noopener noreferrer" aria-label="Latest post">
-      <img src="https://pbs.twimg.com/media/GXP2anEbsAARLM7?format=png&name=small" alt="Latest post" loading="lazy" decoding="async">
+      <img src="https://i.postimg.cc/4d0MrQ1X/11.jpg" alt="Latest post" loading="lazy" decoding="async">
       <div class="x-post-overlay"><span class="post-date">Jul 4, 2026</span><span class="post-likes"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> 89</span></div>
     </a>
     <a class="x-post-card" href="https://x.com/asiantitstok" target="_blank" rel="noopener noreferrer" aria-label="Latest post">
-      <img src="https://pbs.twimg.com/media/Gekzz3jbUAA-iii?format=png&name=small" alt="Latest post" loading="lazy" decoding="async">
+      <img src="https://i.postimg.cc/4d0MrQ1X/11.jpg" alt="Latest post" loading="lazy" decoding="async">
       <div class="x-post-overlay"><span class="post-date">Jul 3, 2026</span><span class="post-likes"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> 203</span></div>
     </a>
     <a class="x-post-card" href="https://x.com/asiantitstok" target="_blank" rel="noopener noreferrer" aria-label="Latest post">
-      <img src="https://pbs.twimg.com/media/GSlTPy0bIAEo-cZ?format=png&name=small" alt="Latest post" loading="lazy" decoding="async">
+      <img src="https://i.postimg.cc/4d0MrQ1X/11.jpg" alt="Latest post" loading="lazy" decoding="async">
       <div class="x-post-overlay"><span class="post-date">Jul 2, 2026</span><span class="post-likes"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> 67</span></div>
     </a>
     <a class="x-post-card" href="https://x.com/asiantitstok" target="_blank" rel="noopener noreferrer" aria-label="Latest post">
-      <img src="https://pbs.twimg.com/media/Gp2PExoaMAAGkf7?format=png&name=small" alt="Latest post" loading="lazy" decoding="async">
+      <img src="https://i.postimg.cc/4d0MrQ1X/11.jpg" alt="Latest post" loading="lazy" decoding="async">
       <div class="x-post-overlay"><span class="post-date">Jul 1, 2026</span><span class="post-likes"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> 156</span></div>
     </a>
     <a class="x-post-card" href="https://x.com/asiantitstok" target="_blank" rel="noopener noreferrer" aria-label="Latest post">
-      <img src="https://pbs.twimg.com/media/GhepZsIacAIaUiJ?format=png&name=small" alt="Latest post" loading="lazy" decoding="async">
+      <img src="https://i.postimg.cc/4d0MrQ1X/11.jpg" alt="Latest post" loading="lazy" decoding="async">
       <div class="x-post-overlay"><span class="post-date">Jun 30, 2026</span><span class="post-likes"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> 91</span></div>
     </a>
     <a class="x-post-card" href="https://x.com/asiantitstok" target="_blank" rel="noopener noreferrer" aria-label="Latest post">
-      <img src="https://pbs.twimg.com/media/GOAi2U3b0AAc1QH?format=png&name=small" alt="Latest post" loading="lazy" decoding="async">
+      <img src="https://i.postimg.cc/4d0MrQ1X/11.jpg" alt="Latest post" loading="lazy" decoding="async">
       <div class="x-post-overlay"><span class="post-date">Jun 29, 2026</span><span class="post-likes"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> 178</span></div>
     </a>
     <a class="x-post-card" href="https://x.com/asiantitstok" target="_blank" rel="noopener noreferrer" aria-label="Latest post">
-      <img src="https://pbs.twimg.com/media/Ggaa2BBaQAABuV5?format=png&name=small" alt="Latest post" loading="lazy" decoding="async">
+      <img src="https://i.postimg.cc/4d0MrQ1X/11.jpg" alt="Latest post" loading="lazy" decoding="async">
       <div class="x-post-overlay"><span class="post-date">Jun 28, 2026</span><span class="post-likes"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> 245</span></div>
     </a>
   </div>
@@ -1324,7 +1653,7 @@ a.x-post-card { text-decoration: none; color: inherit; }
 </section>
 
 <!-- TABS -->
-<div class="tabs-wrapper">
+<div class="tabs-wrapper" id="videos" style="scroll-margin-top:52px">
   <div class="tabs">
     <button class="tab active" data-tab="highlights">Highlights</button>
     <button class="tab" data-tab="khaw18">khaw18</button>
@@ -1334,49 +1663,43 @@ a.x-post-card { text-decoration: none; color: inherit; }
   </div>
 </div>
 
-<!-- AD -->
-<div class="ad-leaderboard"><div class="ad-slot"><div class="ad-placeholder"><span class="ad-label">Partner</span><span class="ad-size">728 &times; 90</span></div></div></div>
+<!-- FEATURED PRODUCT -->
+<aside class="book-wrap" aria-label="Featured book">
+  <div class="book-feature">
+    <a class="book-cover" href="https://t.co/xuWAaLyduO" target="_blank" rel="sponsored noopener noreferrer" aria-label="1980 Life Lessons on Amazon">
+      <span class="bc-rule"></span>
+      <span class="bc-year">1980</span>
+      <span class="bc-title">Life Lessons</span>
+      <span class="bc-sub">Stories from an Unnamed Mentor</span>
+      <span class="bc-author">A Faceless Man</span>
+    </a>
+    <div class="book-copy">
+      <span class="book-kicker">Featured book</span>
+      <h2>1980 Life Lessons: Stories from an Unnamed Mentor</h2>
+      <p class="book-hook">“Some lessons can only be earned. This book is about the ones that were.”</p>
+      <p class="book-blurb">A mid-career professional in Southeast Asia meets a mentor with no title, no LinkedIn profile and no patience for excuses. Workplace failures, ethical grey zones, scam threats, and one friend who forgave too much.</p>
+      <div class="book-meta"><span>by A Faceless Man</span><span>Kindle &amp; paperback</span><span>64 pages</span></div>
+      <a class="kofi-btn book-cta" href="https://t.co/xuWAaLyduO" target="_blank" rel="sponsored noopener noreferrer">Get it on Amazon ↗</a>
+    </div>
+  </div>
+</aside>
 
 <!-- MAIN -->
 <main class="main">
 
   <!--
-    HOW TO FILL A VIDEO SLOT
-    Find an empty slot card:
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div>...</div>
-    Replace the whole card with a real one (VIDEO_ID = the part after v= in a YouTube link):
-      <div class="video-card reveal">
-        <div class="video-embed"><iframe src="https://www.youtube.com/embed/VIDEO_ID" title="Title" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-        <div class="video-meta"><h3>Your title</h3><p>Your description</p></div>
-      </div>
+    HOW TO ADD A VIDEO: copy any card below and change the ID (the part after v= or /shorts/).
+    New uploads also appear automatically once the Worker is connected (liveApiUrl in SITE_CONFIG).
   -->
 
   <div class="tab-panel active" id="highlights">
     <p class="section-heading">Featured</p>
     <div class="video-grid">
-      <div class="video-card reveal"><div class="video-embed"><iframe src="https://www.youtube.com/embed/6ig-hRjsJbU" title="sozzlepopp - by the poolside" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="video-meta"><h3>sozzlepopp - by the poolside</h3><p>sophienicole sozpop natural blonde beauty</p></div></div>
-      <div class="video-card reveal"><div class="video-embed"><iframe src="https://www.youtube.com/embed/Q64LfVvCbr8" title="khaw18 - thai gamer girl" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="video-meta"><h3>khaw18 - thai gamer girl</h3><p>woranachi khaw003 khunkhaw00 natural thai beauty</p></div></div>
-      <div class="video-card reveal"><div class="video-embed"><iframe src="https://www.youtube.com/embed/oBwTzhP6cxQ" title="viptoriaa - Livestreaming" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="video-meta"><h3>viptoriaa - Livestreaming</h3><p>asiancandy natural asian beauty</p></div></div>
-      <div class="video-card reveal"><div class="video-embed"><iframe src="https://www.youtube.com/embed/_nfOqynV5tM" title="viptoriaa - Outdoor Livestreaming" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="video-meta"><h3>viptoriaa - Outdoor Livestreaming</h3><p>asiancandy natural asian beauty</p></div></div>
-      <div class="video-card reveal"><div class="video-embed"><iframe src="https://www.youtube.com/embed/29VV8pUVk8o" title="SG babe Valerie - TikTok Shop" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="video-meta"><h3>SG babe Valerie - TikTok Shop</h3><p>natural Singapore beauty</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 6</h3><p>Paste a YouTube embed to fill</p></div></div>
-    </div>
-    <div class="ad-mid"><div class="ad-slot"><div class="ad-placeholder"><span class="ad-label">Partner</span><span class="ad-size">970 &times; 100</span></div></div></div>
-    <div class="video-grid">
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 7</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 8</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 9</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 10</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 11</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 12</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 13</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 14</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 15</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 16</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 17</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 18</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 19</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 20</h3><p>Paste a YouTube embed to fill</p></div></div>
+      <div class="video-card reveal"><div class="video-embed"><iframe src="https://www.youtube.com/embed/6ig-hRjsJbU" title="Beautiful Twitch Livestreamer - sozzlepopp sozpop #2026 #blonde #twitch - 22🐥🐥" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="video-meta"><h3>Beautiful Twitch Livestreamer - sozzlepopp sozpop #2026 #blonde #twitch - 22🐥🐥</h3><p>sophienicole sozpop natural blonde beauty</p></div></div>
+      <div class="video-card reveal"><div class="video-embed"><iframe src="https://www.youtube.com/embed/Q64LfVvCbr8" title="Beautiful Tiktok Livestreamer - woranachi khaw18 khaw003 khunkhaw00 khxxna 😻- 3" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="video-meta"><h3>Beautiful Tiktok Livestreamer - woranachi khaw18 khaw003 khunkhaw00 khxxna 😻- 3</h3><p>woranachi khaw003 khunkhaw00 natural thai beauty</p></div></div>
+      <div class="video-card reveal"><div class="video-embed"><iframe src="https://www.youtube.com/embed/oBwTzhP6cxQ" title="Asian Candy Live" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="video-meta"><h3>Asian Candy Live</h3><p>asiancandy natural asian beauty</p></div></div>
+      <div class="video-card reveal"><div class="video-embed"><iframe src="https://www.youtube.com/embed/_nfOqynV5tM" title="Beautiful TikTok Livestreamer - Victoria viptoria #abg #asian - 36🐥🐥" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="video-meta"><h3>Beautiful TikTok Livestreamer - Victoria viptoria #abg #asian - 36🐥🐥</h3><p>asiancandy natural asian beauty</p></div></div>
+      <div class="video-card reveal"><div class="video-embed"><iframe src="https://www.youtube.com/embed/29VV8pUVk8o" title="Beautiful TikTok Shop Livestreamer #singapore #shopping #sg 😻20" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="video-meta"><h3>Beautiful TikTok Shop Livestreamer #singapore #shopping #sg 😻20</h3><p>natural Singapore beauty</p></div></div>
     </div>
   </div>
 
@@ -1385,122 +1708,63 @@ a.x-post-card { text-decoration: none; color: inherit; }
     <div class="video-grid">
       <div class="video-card reveal"><div class="video-embed"><iframe src="https://www.youtube.com/embed/Un4EvCVE10E" title="khaw - thai gamer girl 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="video-meta"><h3>khaw - thai gamer girl 2</h3><p>natural thai beauty</p></div></div>
       <div class="video-card reveal"><div class="video-embed"><iframe src="https://www.youtube.com/embed/SBKXyLw17xw" title="khaw - thai gamer girl 3" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="video-meta"><h3>khaw - thai gamer girl 3</h3><p>natural thai beauty</p></div></div>
-      <div class="video-card reveal"><div class="video-embed"><iframe src="https://www.youtube.com/embed/Q64LfVvCbr8" title="khaw - thai gamer girl 4" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="video-meta"><h3>khaw - thai gamer girl 4</h3><p>natural thai beauty</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 4</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 5</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 6</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 7</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 8</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 9</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 10</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 11</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 12</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 13</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 14</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 15</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 16</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 17</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 18</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 19</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 20</h3><p>Paste a YouTube embed to fill</p></div></div>
+      <div class="video-card reveal"><div class="video-embed"><iframe src="https://www.youtube.com/embed/Q64LfVvCbr8" title="Beautiful Tiktok Livestreamer - woranachi khaw18 khaw003 khunkhaw00 khxxna 😻- 3" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="video-meta"><h3>Beautiful Tiktok Livestreamer - woranachi khaw18 khaw003 khunkhaw00 khxxna 😻- 3</h3><p>natural thai beauty</p></div></div>
     </div>
   </div>
 
   <div class="tab-panel" id="sozzlepopp">
     <p class="section-heading">sozzlepopp</p>
     <div class="video-grid">
-      <div class="video-card reveal"><div class="video-embed"><iframe src="https://www.youtube.com/embed/t63JGTf6r-s" title="sozzlepopp - Livestreaming" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="video-meta"><h3>sozzlepopp - Livestreaming</h3><p>natural blonde beauty</p></div></div>
-      <div class="video-card reveal"><div class="video-embed"><iframe src="https://www.youtube.com/embed/6ig-hRjsJbU" title="sozzlepopp - poolside chill" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="video-meta"><h3>sozzlepopp - poolside chill</h3><p>natural blonde beauty</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 3</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 4</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 5</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 6</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 7</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 8</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 9</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 10</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 11</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 12</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 13</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 14</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 15</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 16</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 17</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 18</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 19</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 20</h3><p>Paste a YouTube embed to fill</p></div></div>
+      <div class="video-card reveal"><div class="video-embed"><iframe src="https://www.youtube.com/embed/t63JGTf6r-s" title="Beautiful Twitch Livestreamer - sozzlepopp sozpop #2026 #blonde #twitch - 2🐥🐥" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="video-meta"><h3>Beautiful Twitch Livestreamer - sozzlepopp sozpop #2026 #blonde #twitch - 2🐥🐥</h3><p>natural blonde beauty</p></div></div>
+      <div class="video-card reveal"><div class="video-embed"><iframe src="https://www.youtube.com/embed/6ig-hRjsJbU" title="Beautiful Twitch Livestreamer - sozzlepopp sozpop #2026 #blonde #twitch - 22🐥🐥" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="video-meta"><h3>Beautiful Twitch Livestreamer - sozzlepopp sozpop #2026 #blonde #twitch - 22🐥🐥</h3><p>natural blonde beauty</p></div></div>
     </div>
   </div>
 
   <div class="tab-panel" id="viptoriaa">
     <p class="section-heading">viptoriaa</p>
     <div class="video-grid">
-      <div class="video-card reveal"><div class="video-embed"><iframe src="https://www.youtube.com/embed/KbhquTfYf7U" title="viptoriaa - by the poolside" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="video-meta"><h3>viptoriaa - by the poolside</h3><p>natural asian beauty</p></div></div>
-      <div class="video-card reveal"><div class="video-embed"><iframe src="https://www.youtube.com/embed/oBwTzhP6cxQ" title="viptoriaa - Live session" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="video-meta"><h3>viptoriaa - Live session</h3><p>asiancandy natural asian beauty</p></div></div>
-      <div class="video-card reveal"><div class="video-embed"><iframe src="https://www.youtube.com/embed/_nfOqynV5tM" title="viptoriaa - Outdoor" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="video-meta"><h3>viptoriaa - Outdoor</h3><p>natural asian beauty</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 4</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 5</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 6</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 7</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 8</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 9</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 10</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 11</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 12</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 13</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 14</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 15</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 16</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 17</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 18</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 19</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 20</h3><p>Paste a YouTube embed to fill</p></div></div>
+      <div class="video-card reveal" data-kick-card="viptoriaa"><div class="video-embed"><iframe src="https://player.kick.com/viptoriaa?muted=true&amp;autoplay=false" title="viptoriaa live on Kick" allowfullscreen loading="lazy" scrolling="no" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="video-meta"><h3 data-kick-title>viptoriaa · Live on Kick</h3><p data-kick-sub>Plays whenever she's live. <a href="https://kick.com/viptoriaa" target="_blank" rel="noopener noreferrer" style="color:var(--gold-dim)">Open on Kick ↗</a></p></div></div>
+      <div class="video-card reveal"><div class="video-embed"><iframe src="https://www.youtube.com/embed/KbhquTfYf7U" title="Beautiful TikTok Livestreamer - Victoria viptoria #abg #asian - 32🐥🐥" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="video-meta"><h3>Beautiful TikTok Livestreamer - Victoria viptoria #abg #asian - 32🐥🐥</h3><p>natural asian beauty</p></div></div>
+      <div class="video-card reveal"><div class="video-embed"><iframe src="https://www.youtube.com/embed/oBwTzhP6cxQ" title="Asian Candy Live" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="video-meta"><h3>Asian Candy Live</h3><p>asiancandy natural asian beauty</p></div></div>
+      <div class="video-card reveal"><div class="video-embed"><iframe src="https://www.youtube.com/embed/_nfOqynV5tM" title="Beautiful TikTok Livestreamer - Victoria viptoria #abg #asian - 36🐥🐥" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="video-meta"><h3>Beautiful TikTok Livestreamer - Victoria viptoria #abg #asian - 36🐥🐥</h3><p>natural asian beauty</p></div></div>
     </div>
   </div>
 
   <div class="tab-panel" id="sgbabes">
     <p class="section-heading">SG babes</p>
     <div class="video-grid">
-      <div class="video-card reveal"><div class="video-embed"><iframe src="https://www.youtube.com/embed/APfWc9zf8PA" title="graciehartie - Livestreaming" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="video-meta"><h3>graciehartie - Livestreaming</h3><p>natural Singapore beauty</p></div></div>
-      <div class="video-card reveal"><div class="video-embed"><iframe src="https://www.youtube.com/embed/29VV8pUVk8o" title="SG babe Valerie - TikTok Shop" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="video-meta"><h3>SG babe Valerie - TikTok Shop</h3><p>natural Singapore beauty</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 3</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 4</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 5</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 6</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 7</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 8</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 9</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 10</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 11</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 12</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 13</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 14</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 15</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 16</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 17</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 18</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 19</h3><p>Paste a YouTube embed to fill</p></div></div>
-      <div class="video-card video-slot reveal"><div class="video-embed empty"><span class="slot-hint">+ Add video</span></div><div class="video-meta"><h3>Video slot 20</h3><p>Paste a YouTube embed to fill</p></div></div>
+      <div class="video-card reveal"><div class="video-embed"><iframe src="https://www.youtube.com/embed/APfWc9zf8PA" title="Beautiful Tiktok Livestreamer #graciehartie #sg - 😻😻2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="video-meta"><h3>Beautiful Tiktok Livestreamer #graciehartie #sg - 😻😻2</h3><p>natural Singapore beauty</p></div></div>
+      <div class="video-card reveal"><div class="video-embed"><iframe src="https://www.youtube.com/embed/29VV8pUVk8o" title="Beautiful TikTok Shop Livestreamer #singapore #shopping #sg 😻20" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="video-meta"><h3>Beautiful TikTok Shop Livestreamer #singapore #shopping #sg 😻20</h3><p>natural Singapore beauty</p></div></div>
     </div>
   </div>
 
 </main>
 
-<!-- AD FOOTER -->
-<div class="ad-footer-wrap"><div class="ad-slot"><div class="ad-placeholder"><span class="ad-label">Partner</span><span class="ad-size">728 &times; 90</span></div></div></div>
+<!-- FEATURED PRODUCT (footer) -->
+<aside class="book-strip-wrap" aria-label="Featured book">
+  <div class="book-strip">
+    <span class="book-strip-cover" aria-hidden="true">1980</span>
+    <div class="book-strip-text"><strong>1980 Life Lessons</strong><span>Stories from an Unnamed Mentor · A Faceless Man</span></div>
+    <a class="kofi-btn" href="https://t.co/xuWAaLyduO" target="_blank" rel="sponsored noopener noreferrer">Read it ↗</a>
+  </div>
+</aside>
 
 <!-- FOOTER -->
 <footer class="site-footer" id="dmca">
   <div class="footer-main">
-    <span class="footer-copy">&copy; 2026 Asian TitsTok. All rights reserved.</span>
-    <p class="footer-disclaimer">Asian TitsTok links to and embeds publicly available social-media clips. All videos, images, names, and trademarks are the property of their respective owners. This site hosts no explicit media and is provided for entertainment only. 18+ only.</p>
+    <span class="footer-copy">&copy; <span id="footerYear">2026</span> Asian TitsTok. All rights reserved.</span>
+    <p class="footer-disclaimer">Asian TitsTok links to and embeds publicly available social-media clips. All videos, images, names, and trademarks are the property of their respective owners. This site hosts no explicit media and is provided for entertainment only. Live streams play through the official Kick and Twitch players; nothing is recorded or re-hosted here. 18+ only.</p>
     <details class="footer-legal">
       <summary>DMCA / Content Removal</summary>
       <p>If you are a rights holder and want content that references you removed, send the URL and proof of ownership by DM to <a href="https://x.com/asiantitstok" target="_blank" rel="noopener noreferrer">@asiantitstok</a>. Verified requests are actioned promptly.</p>
     </details>
+    <details class="footer-legal" id="privacy">
+      <summary>Privacy</summary>
+      <p>This site uses Google Analytics and Google AdSense, which may set cookies to measure visits and show ads. Your age confirmation and theme choice are saved only in your browser. Embedded players from YouTube, Kick and Twitch follow those platforms' own privacy policies. We don't collect names, emails or payment details.</p>
+    </details>
   </div>
   <nav class="footer-links">
-    <a href="#">Privacy Policy</a>
+    <a href="#privacy" id="privacyLink">Privacy Policy</a>
     <a href="#dmca">DMCA</a>
     <a href="https://x.com/asiantitstok" target="_blank" rel="noopener noreferrer">Contact</a>
   </nav>
@@ -1922,5 +2186,425 @@ a.x-post-card { text-decoration: none; color: inherit; }
 </script>
 <!-- Hidden hit counter (feeds the view count above) -->
 <a href="https://hits.sh/asiantitstok.com/" style="position:fixed;bottom:0;left:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;" aria-hidden="true"><img alt="" src="https://hits.sh/asiantitstok.com.svg?label=Tits&extraCount=888&color=ec917f&labelColor=000000"></a>
+<!-- =======================================================================
+     LIVE STREAMS + LATEST VIDEO + SHORTS (Kick / Twitch / YouTube)
+     Settings live in SITE_CONFIG at the top of <body>. No edits needed here.
+     ======================================================================= -->
+<script>
+(function () {
+  'use strict';
+  var C = Object.assign({
+    streamers: [], liveApiUrl: '', liveRefreshMs: 60000, twitchParents: [],
+    youtubeChannelUrl: '', autoFillSlots: true, latestRefreshMs: 900000, shorts: []
+  }, window.SITE_CONFIG || {});
+
+  var $ = function (id) { return document.getElementById(id); };
+  var API = String(C.liveApiUrl || '').replace(/\/+$/, '');
+  var HANDLE = /^[A-Za-z0-9_.-]{2,40}$/;
+  var SITE = 'Asian TitsTok';
+  var DEFAULT_TITLE = document.title;
+  var PLATFORM = { kick: 'Kick', twitch: 'Twitch' };
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function clean(v) { v = String(v || '').trim().replace(/^@/, ''); return HANDLE.test(v) ? v : ''; }
+  function num(n) { n = Number(n) || 0; return n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'K' : String(n); }
+  function since(iso) {
+    var t = Date.parse(iso); if (!t) return '';
+    var m = Math.max(1, Math.round((Date.now() - t) / 60000)), h = Math.floor(m / 60);
+    return h ? h + 'h ' + (m % 60) + 'm' : m + 'm';
+  }
+  function ago(iso) {
+    var t = Date.parse(iso); if (!t) return '';
+    var d = Math.floor((Date.now() - t) / 86400000);
+    if (d <= 0) return 'today'; if (d === 1) return 'yesterday';
+    if (d < 30) return d + ' days ago';
+    return new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+  function clock(d) { return d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }); }
+  function setMeta(sel, val) { var el = document.querySelector(sel); if (el) el.setAttribute('content', val); }
+  function getJSON(url) {
+    var ctl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 9000) : null;
+    return fetch(url, { signal: ctl ? ctl.signal : undefined, credentials: 'omit' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .finally(function () { if (timer) clearTimeout(timer); });
+  }
+
+  /* ---------------- Streamers ---------------- */
+  var streamers = (C.streamers || []).map(function (s) {
+    return { name: String(s.name || s.kick || s.twitch || '').slice(0, 40),
+             kick: clean(s.kick), twitch: clean(s.twitch), tab: s.tab || '' };
+  }).filter(function (s) { return s.name && (s.kick || s.twitch); });
+
+  var state = { sel: null, manual: false, live: {}, apiState: API ? 'checking' : 'off', checkedAt: null, latest: null };
+
+  function key(p, h) { return p + ':' + String(h).toLowerCase(); }
+  function info(s, p) { return s && s[p] ? state.live[key(p, s[p])] : null; }
+  function liveOn(s) {
+    if (info(s, 'kick') && info(s, 'kick').live) return 'kick';
+    if (info(s, 'twitch') && info(s, 'twitch').live) return 'twitch';
+    return '';
+  }
+  function firstEmbeddable(s) { return s.kick ? 'kick' : (s.twitch ? 'twitch' : ''); }
+
+  function openUrl(p, h) {
+    if (p === 'kick') return 'https://kick.com/' + encodeURIComponent(h);
+    return 'https://www.twitch.tv/' + encodeURIComponent(h);
+  }
+  function playerSrc(p, h, autoplay) {
+    var a = autoplay ? 'true' : 'false';
+    if (p === 'kick') return 'https://player.kick.com/' + encodeURIComponent(h) + '?muted=true&autoplay=' + a;
+    if (p === 'twitch') {
+      var host = location.hostname;
+      if (!host || (location.protocol !== 'https:' && host !== 'localhost')) return null;
+      var parents = (C.twitchParents || []).slice();
+      if (parents.indexOf(host) < 0) parents.push(host);
+      return 'https://player.twitch.tv/?channel=' + encodeURIComponent(h) +
+        parents.map(function (x) { return '&parent=' + encodeURIComponent(x); }).join('') +
+        '&muted=true&autoplay=' + a;
+    }
+    return null;
+  }
+
+  function pickDefault() {
+    if (state.manual && state.sel) return;
+    var live = null;
+    streamers.some(function (s) { var p = liveOn(s); if (p) { live = { s: s, p: p }; return true; } return false; });
+    if (live) { state.sel = { s: live.s, p: live.p }; return; }
+    if (!state.sel) {
+      var s0 = streamers.filter(firstEmbeddable)[0] || streamers[0];
+      if (s0) state.sel = { s: s0, p: firstEmbeddable(s0) };
+    }
+  }
+
+  /* ---------------- Player + headings ---------------- */
+  function renderPlayer() {
+    var box = $('livePlayer'); if (!box) return;
+    var sel = state.sel;
+    if (!sel) {
+      box.innerHTML = '<div class="frame-msg">Add a creator to <strong>streamers</strong> in SITE_CONFIG to show a live player.</div>';
+      return;
+    }
+    var h = sel.s[sel.p];
+    var d = info(sel.s, sel.p);
+    var src = playerSrc(sel.p, h, !!(d && d.live));
+    if (!src) {
+      var why = 'Twitch plays here once the site is on its HTTPS domain.';
+      box.innerHTML = '<div class="frame-msg"><span>' + esc(why) + '</span><a class="kofi-btn" href="' + esc(openUrl(sel.p, h)) +
+        '" target="_blank" rel="noopener noreferrer">Open on ' + PLATFORM[sel.p] + ' ↗</a></div>';
+      box.removeAttribute('data-src');
+      return;
+    }
+    if (box.getAttribute('data-src') === src) return;
+    box.setAttribute('data-src', src);
+    box.innerHTML = '<iframe src="' + esc(src) + '" title="' + esc(sel.s.name + ' live on ' + PLATFORM[sel.p]) +
+      '" allowfullscreen scrolling="no" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  }
+
+  function renderHead() {
+    var sel = state.sel; if (!sel) return;
+    var name = sel.s.name, P = PLATFORM[sel.p], h = sel.s[sel.p], d = info(sel.s, sel.p);
+    var pill = $('liveStatus'), txt = $('liveStatusText'), head = $('liveHeading'), sub = $('liveSub'), open = $('liveOpen');
+    open.href = openUrl(sel.p, h); open.textContent = 'Open on ' + P + ' ↗';
+
+    if (d && d.live) {
+      pill.setAttribute('data-state', 'live'); txt.textContent = 'Live';
+      head.textContent = d.title || (name + ' is live on ' + P);
+      var bits = [name + ' on ' + P];
+      if (d.category) bits.push(d.category);
+      if (d.viewers != null) bits.push(num(d.viewers) + ' watching');
+      if (d.started_at) bits.push('live for ' + since(d.started_at));
+      sub.textContent = bits.join(' · ');
+    } else if (d && d.live === false) {
+      pill.setAttribute('data-state', 'offline'); txt.textContent = 'Offline';
+      head.textContent = name + ' on ' + P;
+      sub.textContent = d.title ? 'Last stream: ' + d.title : 'Offline right now. The status updates by itself when the stream starts.';
+    } else {
+      pill.setAttribute('data-state', 'unknown');
+      txt.textContent = state.apiState === 'checking' ? 'Checking' : 'Status unavailable';
+      head.textContent = name + ' on ' + P;
+      sub.textContent = 'Press play: the player shows the stream if it’s on.';
+    }
+    var chk = $('liveChecked');
+    if (chk) chk.textContent = state.apiState === 'ok' && state.checkedAt ? 'Checked ' + clock(state.checkedAt) + ' · updates every minute'
+      : state.apiState === 'off' ? 'Live status turns on once the Worker URL is set.' : state.apiState === 'error' ? 'Couldn’t check live status. Retrying.' : 'Checking live status…';
+  }
+
+  function renderRoster() {
+    var ul = $('liveRoster'); if (!ul) return;
+    if (!streamers.length) { ul.innerHTML = '<li class="roster-note">No creators yet.</li>'; return; }
+    ul.innerHTML = streamers.map(function (s, i) {
+      var lp = liveOn(s), d = lp ? info(s, lp) : null;
+      var anyKnown = info(s, 'kick') || info(s, 'twitch');
+      var line = lp ? 'Live on ' + PLATFORM[lp] + (d && d.viewers != null ? ' · ' + num(d.viewers) + ' watching' : '')
+        : anyKnown ? 'Offline' : 'Status unavailable';
+      var chips = ['kick', 'twitch'].filter(function (p) { return s[p]; }).map(function (p) {
+        var on = state.sel && state.sel.s === s && state.sel.p === p;
+        var dl = info(s, p);
+        return '<button type="button" class="chip' + (on ? ' on' : '') + (dl && dl.live ? ' live' : '') +
+          '" data-i="' + i + '" data-p="' + p + '" aria-pressed="' + on + '">' + PLATFORM[p] + '</button>';
+      }).join('');
+      var selected = state.sel && state.sel.s === s;
+      return '<li class="roster-item' + (lp ? ' live' : '') + (selected ? ' selected' : '') + '">' +
+        '<span class="roster-avatar" aria-hidden="true">' + esc(s.name.charAt(0).toUpperCase()) + '</span>' +
+        '<div><div class="roster-name">' + esc(s.name) + '</div><div class="roster-line">' + esc(line) + '</div>' +
+        '<div class="roster-chips">' + chips + '</div></div></li>';
+    }).join('');
+  }
+
+  function renderTabs() {
+    streamers.forEach(function (s) {
+      if (!s.tab) return;
+      var btn = document.querySelector('.tab[data-tab="' + CSS.escape(s.tab) + '"]'); if (!btn) return;
+      var dot = btn.querySelector('.tab-live');
+      var lp = liveOn(s);
+      if (lp && !dot) { dot = document.createElement('span'); dot.className = 'tab-live'; dot.setAttribute('aria-label', 'live now'); btn.appendChild(dot); }
+      if (!lp && dot) dot.remove();
+      var d = info(s, 'kick');
+      document.querySelectorAll('[data-kick-card="' + CSS.escape(s.kick || '') + '"]').forEach(function (card) {
+        var t = card.querySelector('[data-kick-title]');
+        if (t) t.textContent = d && d.live && d.title ? s.name + ' · ' + d.title : s.name + ' · Live on Kick';
+      });
+    });
+    var anyLive = streamers.some(liveOn);
+    var navDot = $('navLiveDot'); if (navDot) navDot.classList.toggle('on', anyLive);
+  }
+
+  function renderPageTitle() {
+    var live = null;
+    streamers.some(function (s) { var p = liveOn(s); if (p) { live = { s: s, p: p, d: info(s, p) }; return true; } return false; });
+    var t, desc;
+    if (live) {
+      t = '🔴 LIVE: ' + live.s.name + (live.d.title ? ' · ' + live.d.title : '') + ' | ' + SITE;
+      desc = live.s.name + ' is live on ' + PLATFORM[live.p] + (live.d.category ? ' (' + live.d.category + ')' : '') + '. Watch here on ' + SITE + '.';
+    } else if (state.latest && state.latest.title) {
+      t = state.latest.title + ' | ' + SITE;
+      desc = 'Newest upload: ' + state.latest.title + '. Live streams, latest clips and creator highlights on ' + SITE + '.';
+    } else { t = DEFAULT_TITLE; }
+    document.title = t;
+    setMeta('meta[property="og:title"]', t);
+    setMeta('meta[name="twitter:title"]', t);
+    if (desc) { setMeta('meta[name="description"]', desc); setMeta('meta[property="og:description"]', desc); setMeta('meta[name="twitter:description"]', desc); }
+  }
+
+  function renderAll() { pickDefault(); renderPlayer(); renderHead(); renderRoster(); renderTabs(); renderPageTitle(); }
+
+  var rosterEl = $('liveRoster');
+  if (rosterEl) rosterEl.addEventListener('click', function (e) {
+    var b = e.target.closest('button.chip'); if (!b) return;
+    var s = streamers[+b.getAttribute('data-i')]; if (!s) return;
+    state.sel = { s: s, p: b.getAttribute('data-p') }; state.manual = true;
+    renderAll();
+  });
+
+  function loadLive() {
+    if (!API || !streamers.length) { state.apiState = API ? state.apiState : 'off'; renderAll(); return; }
+    var kick = streamers.map(function (s) { return s.kick; }).filter(Boolean);
+    var tw = streamers.map(function (s) { return s.twitch; }).filter(Boolean);
+    var q = [];
+    if (kick.length) q.push('kick=' + encodeURIComponent(kick.join(',')));
+    if (tw.length) q.push('twitch=' + encodeURIComponent(tw.join(',')));
+    if (!q.length) { renderAll(); return; }
+    getJSON(API + '/live?' + q.join('&')).then(function (data) {
+      var next = {};
+      (data && data.streams || []).forEach(function (x) {
+        if (!x || !x.platform || !x.login) return;
+        next[key(x.platform, x.login)] = {
+          live: !!x.live, title: String(x.title || '').slice(0, 140), category: String(x.category || '').slice(0, 60),
+          viewers: x.viewers == null ? null : Number(x.viewers), started_at: x.started_at || ''
+        };
+      });
+      state.live = next; state.apiState = 'ok'; state.checkedAt = new Date();
+    }).catch(function () { state.apiState = 'error'; }).then(renderAll);
+  }
+
+  /* ---------------- Latest video ---------------- */
+  function ytId(src) { var m = String(src || '').match(/youtube(?:-nocookie)?\.com\/embed\/([A-Za-z0-9_-]{11})/); return m ? m[1] : ''; }
+  function domVideos() {
+    var out = [], seen = {};
+    document.querySelectorAll('.tab-panel .video-card iframe').forEach(function (f) {
+      var id = ytId(f.getAttribute('src')); if (!id || seen[id]) return; seen[id] = 1;
+      var card = f.closest('.video-card');
+      var h3 = card && card.querySelector('.video-meta h3'), p = card && card.querySelector('.video-meta p');
+      out.push({ id: id, title: (h3 && h3.textContent.trim()) || f.title || 'Video', desc: p ? p.textContent.trim() : '', published: '' });
+    });
+    return out;
+  }
+  var known = {}; domVideos().forEach(function (v) { known[v.id] = 1; });
+  var latestList = [];
+
+  function feature(v, isAuto) {
+    var player = $('latestPlayer'); if (!player || !v) return;
+    state.latest = v;
+    var src = 'https://www.youtube.com/embed/' + v.id;
+    if (player.getAttribute('data-id') !== v.id) {
+      player.setAttribute('data-id', v.id);
+      player.innerHTML = '<iframe src="' + esc(src) + '" title="' + esc(v.title) +
+        '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+    }
+    $('latestTitle').textContent = v.title;
+    $('latestMeta').textContent = v.published ? 'Uploaded ' + ago(v.published) : (v.desc || '');
+    var isNewest = latestList[0] && latestList[0].id === v.id;
+    $('latestHeading').textContent = v.title;
+    $('latestSub').textContent = isNewest
+      ? (v.published ? 'Newest upload · ' + ago(v.published) : 'Featured pick')
+      : 'Now playing';
+    document.querySelectorAll('#latestList .latest-item').forEach(function (b) { b.classList.toggle('current', b.getAttribute('data-id') === v.id); });
+    renderPageTitle();
+  }
+
+  function renderLatest(list) {
+    latestList = list.slice(0, 5);
+    var box = $('latestList');
+    if (!latestList.length) {
+      $('latestTitle').textContent = 'No videos yet';
+      $('latestHeading').textContent = 'Latest upload';
+      if (box) box.innerHTML = '';
+      return;
+    }
+    if (box) box.innerHTML = latestList.map(function (v) {
+      var fresh = v.published && (Date.now() - Date.parse(v.published)) < 7 * 86400000;
+      return '<button type="button" class="latest-item" data-id="' + esc(v.id) + '">' +
+        '<img src="https://i.ytimg.com/vi/' + esc(v.id) + '/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="120" height="68">' +
+        '<div><strong>' + (fresh ? '<span class="new-badge">NEW</span>' : '') + esc(v.title) + '</strong>' +
+        '<span>' + esc(v.published ? ago(v.published) : (v.desc || 'Featured')) + '</span></div></button>';
+    }).join('');
+    var current = state.latest && latestList.some(function (v) { return v.id === state.latest.id; }) ? state.latest : latestList[0];
+    feature(current);
+  }
+
+  var latestBox = $('latestList');
+  if (latestBox) latestBox.addEventListener('click', function (e) {
+    var b = e.target.closest('.latest-item'); if (!b) return;
+    var v = latestList.filter(function (x) { return x.id === b.getAttribute('data-id'); })[0];
+    if (v) feature(v);
+  });
+
+  function fillSlot(panelId, v) {
+    var panel = document.getElementById(panelId); if (!panel) return false;
+    var grid = panel.querySelector('.video-grid'); if (!grid) return false;
+    var card = document.createElement('div');
+    card.className = 'video-card auto-added reveal visible';
+    card.innerHTML = '<div class="video-embed"><iframe src="https://www.youtube.com/embed/' + esc(v.id) + '" title="' + esc(v.title) +
+      '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
+      '<div class="video-meta"><h3>' + esc(v.title) + '</h3><p>' + esc(v.published ? 'Added automatically · ' + ago(v.published) : 'Added automatically') + '</p></div>';
+    var first = grid.querySelector('.video-card:not([data-kick-card])');
+    grid.insertBefore(card, first ? first : null);
+    return true;
+  }
+  function autoFill(feed) {
+    if (!C.autoFillSlots) return;
+    var tabIds = Array.prototype.map.call(document.querySelectorAll('.tab[data-tab]'), function (t) { return t.getAttribute('data-tab'); })
+      .filter(function (id) { return id !== 'highlights'; });
+    feed.filter(function (v) { return !v.short; }).slice(0, 6).reverse().forEach(function (v) {
+      if (known[v.id]) return;
+      known[v.id] = 1;
+      fillSlot('highlights', v);
+      var t = v.title.toLowerCase();
+      tabIds.forEach(function (id) { if (id.length > 2 && t.indexOf(id.toLowerCase()) > -1) fillSlot(id, v); });
+    });
+  }
+
+  function loadLatest() {
+    var seed = domVideos();
+    if (!API) { renderLatest(seed); return; }
+    getJSON(API + '/videos').then(function (data) {
+      var feed = (data && data.videos || []).filter(function (v) { return v && /^[A-Za-z0-9_-]{11}$/.test(v.id); })
+        .map(function (v) { return { id: v.id, title: String(v.title || 'New video').slice(0, 140), published: v.published || '', desc: '', short: !!v.short }; });
+      if (!feed.length) throw new Error('empty');
+      autoFill(feed);
+      renderShorts(feed.filter(function (v) { return v.short; }));
+      countVideos();
+      if (data.channel_url) { var a = $('latestChannel'); if (a && /^https:\/\/www\.youtube\.com\//.test(data.channel_url)) a.href = data.channel_url; }
+      var longs = feed.filter(function (v) { return !v.short; });
+      renderLatest(longs.length ? longs : seed);
+    }).catch(function () { if (!latestList.length) renderLatest(seed); });
+  }
+
+  /* ---------------- YouTube Shorts ---------------- */
+  var shortIds = {};
+  function renderShorts(list) {
+    var row = $('shortsSection'), track = $('shortsTrack'); if (!row || !track) return;
+    list.forEach(function (v) {
+      if (!v || !/^[A-Za-z0-9_-]{11}$/.test(v.id) || shortIds[v.id]) return;
+      shortIds[v.id] = 1;
+      var card = document.createElement('div');
+      card.className = 'short-card';
+      card.innerHTML = '<div class="short-embed"><iframe src="https://www.youtube.com/embed/' + v.id + '" title="' + esc(v.title || 'Short') +
+        '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
+        (v.title ? '<p class="short-title">' + esc(v.title) + '</p>' : '');
+      track.appendChild(card);
+    });
+    row.hidden = !track.children.length;
+  }
+  renderShorts((C.shorts || []).map(function (x) {
+    return typeof x === 'string' ? { id: x, title: '' } : { id: x && x.id, title: x && x.title };
+  }));
+
+  /* ---------------- Auto-cleanup: drop removed / private videos ---------------- */
+  function countVideos() {
+    var n = domVideos().length;
+    document.querySelectorAll('.stat-item').forEach(function (it) {
+      var label = it.querySelector('.stat-label'), num = it.querySelector('.stat-number');
+      if (label && num && /videos/i.test(label.textContent)) { num.setAttribute('data-target', n); num.textContent = n; }
+    });
+  }
+  // Only removes a card when YouTube says the video is gone AND other thumbnails load fine,
+  // so a blocked network or ad-blocker never wipes the gallery.
+  (function probeAll() {
+    var cards = [];
+    document.querySelectorAll('.tab-panel .video-card').forEach(function (card) {
+      var f = card.querySelector('iframe'); var id = f && ytId(f.getAttribute('src'));
+      if (id) cards.push({ card: card, id: id });
+    });
+    var pending = cards.length, okCount = 0, bad = [];
+    if (!pending) return;
+    cards.forEach(function (c) {
+      var img = new Image();
+      img.onload = function () { if (img.naturalWidth <= 120) bad.push(c); else okCount++; done(); };
+      img.onerror = function () { bad.push(c); done(); };
+      img.src = 'https://i.ytimg.com/vi/' + c.id + '/mqdefault.jpg';
+    });
+    function done() {
+      if (--pending > 0) return;
+      if (!okCount) return;
+      bad.forEach(function (c) { if (c.card.parentNode) c.card.parentNode.removeChild(c.card); });
+      if (bad.length) { countVideos(); if (!API) renderLatest(domVideos()); }
+    }
+  })();
+  countVideos();
+
+  /* ---------------- Small polish ---------------- */
+  var yr = $('footerYear'); if (yr) yr.textContent = String(new Date().getFullYear());
+  var pl = $('privacyLink'); if (pl) pl.addEventListener('click', function () { var d = $('privacy'); if (d) d.open = true; });
+  if (C.youtubeChannelUrl && /^https:\/\/www\.youtube\.com\//.test(C.youtubeChannelUrl)) { var lc = $('latestChannel'); if (lc) lc.href = C.youtubeChannelUrl; }
+
+  if ('IntersectionObserver' in window) {
+    var links = document.querySelectorAll('.page-nav a[href^="#"]');
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        links.forEach(function (a) { a.classList.toggle('current', a.getAttribute('href') === '#' + en.target.id); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['live', 'latest', 'posts', 'videos', 'dmca'].forEach(function (id) { var el = $(id); if (el) obs.observe(el); });
+  }
+
+  /* ---------------- Start + refresh ---------------- */
+  renderAll();
+  loadLive();
+  loadLatest();
+  function every(ms, fn) { if (ms > 0) setInterval(function () { if (!document.hidden) fn(); }, ms); }
+  every(Math.max(30000, C.liveRefreshMs), loadLive);
+  every(Math.max(60000, C.latestRefreshMs), loadLatest);
+  every(60000, function () { renderHead(); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && API) loadLive(); });
+})();
+</script>
+
 </body>
 </html>
