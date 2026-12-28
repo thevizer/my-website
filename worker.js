@@ -4,13 +4,17 @@
  * Routes
  *   GET /live?kick=viptoriaa&twitch=name1,name2  -> live status, title, category, viewers
  *   GET /videos                                  -> newest uploads + Shorts from your YouTube channel
+ *   GET /category?twitch=116747788&first=6       -> top live Twitch streams in a category
+ *                                                   (116747788 = Pools, Hot Tubs, and Beaches)
+ *   GET /x?ids=1234567890,2345678901             -> image, date and link for each X post
  *
  * Settings (Worker > Settings > Variables and Secrets)
  *   ALLOWED_ORIGINS       https://asiantitstok.com,https://www.asiantitstok.com
  *   KICK_CLIENT_ID        (secret)  from kick.com > Settings > Developer
  *   KICK_CLIENT_SECRET    (secret)
- *   TWITCH_CLIENT_ID      (secret)  from dev.twitch.tv/console  (optional)
- *   TWITCH_CLIENT_SECRET  (secret)                                (optional)
+ *   TWITCH_CLIENT_ID      (secret)  from dev.twitch.tv/console  (needed for the beach & hot tub feed)
+ *   TWITCH_CLIENT_SECRET  (secret)
+ *   X_HANDLE              asiantitstok  (optional, used for post links)
  *   YT_CHANNEL_ID         UCxxxxxxxxxxxxxxxxxxxxxx  (your channel ID, starts with UC)
  *
  * Credentials never reach the browser. Responses are cached for 60s (live) / 15 min (videos).
@@ -46,10 +50,24 @@ export default {
           return { checked_at: new Date().toISOString(), streams: [...k, ...t] };
         });
       }
+      if (url.pathname === '/category') {
+        const id = String(url.searchParams.get('twitch') || '');
+        const first = Math.min(10, Math.max(1, Number(url.searchParams.get('first')) || 6));
+        if (!/^\d{1,12}$/.test(id)) return json({ error: 'bad_category' }, 400, cors);
+        return cached(request, ctx, 60, cors, async () => ({
+          checked_at: new Date().toISOString(), streams: await twitchCategory(env, id, first),
+        }));
+      }
+      if (url.pathname === '/x') {
+        const ids = String(url.searchParams.get('ids') || '').split(',').map(s => s.trim())
+          .filter(s => /^\d{5,25}$/.test(s)).slice(0, 24);
+        if (!ids.length) return json({ error: 'no_ids' }, 400, cors);
+        return cached(request, ctx, 600, cors, () => xPosts(env, ids));
+      }
       if (url.pathname === '/videos') {
         return cached(request, ctx, 900, cors, () => youtubeLatest(env));
       }
-      return json({ ok: true, routes: ['/live?kick=a,b&twitch=c', '/videos'] }, 200, cors);
+      return json({ ok: true, routes: ['/live?kick=a,b&twitch=c', '/videos', '/category?twitch=116747788', '/x?ids=1,2'] }, 200, cors);
     } catch (err) {
       return json({ error: 'upstream_failed', detail: String(err && err.message || err).slice(0, 200) }, 502, cors);
     }
@@ -142,6 +160,55 @@ async function twitchLive(env, logins) {
       ? { platform: 'twitch', login, live: true, title: s.title || '', category: s.game_name || '', viewers: s.viewer_count ?? null, started_at: s.started_at || '' }
       : { platform: 'twitch', login, live: false, title: '', category: '', viewers: null, started_at: '' };
   });
+}
+
+/* Top live streams in one Twitch category, most viewers first */
+async function twitchCategory(env, gameId, first) {
+  if (!env.TWITCH_CLIENT_ID || !env.TWITCH_CLIENT_SECRET) return [];
+  const token = await appToken('twitch', 'https://id.twitch.tv/oauth2/token', {
+    grant_type: 'client_credentials', client_id: env.TWITCH_CLIENT_ID, client_secret: env.TWITCH_CLIENT_SECRET,
+  });
+  const res = await fetch(`https://api.twitch.tv/helix/streams?game_id=${gameId}&first=${first}&type=live`, {
+    headers: { 'Client-Id': env.TWITCH_CLIENT_ID, Authorization: 'Bearer ' + token },
+  });
+  if (!res.ok) throw new Error('twitch category ' + res.status);
+  return ((await res.json()).data || []).map(s => ({
+    platform: 'twitch', login: String(s.user_login || '').toLowerCase(), name: s.user_name || s.user_login,
+    live: true, title: s.title || '', category: s.game_name || '', viewers: s.viewer_count ?? null, started_at: s.started_at || '',
+  })).filter(s => HANDLE.test(s.login));
+}
+
+/* ---------- X posts: image + date via X's public embed data (same source as X's own embeds) ---------- */
+async function xPosts(env, ids) {
+  const handle = env.X_HANDLE || 'asiantitstok';
+  const rows = await Promise.all(ids.map(async id => {
+    try {
+      const token = ((Number(id) / 1e15) * Math.PI).toString(36).replace(/(0+|\.)/g, '');
+      const res = await fetch(`https://cdn.syndication.twimg.com/tweet-result?id=${id}&lang=en&token=${token}`, {
+        headers: { 'User-Agent': 'Mozilla/5.0 (compatible; LiveRadar/1.0)' },
+      });
+      if (!res.ok) return null;
+      const t = await res.json();
+      if (!t || !t.id_str) return null;
+      const m = (t.mediaDetails || [])[0];
+      if (!m || !m.media_url_https) return null;            // text-only posts are skipped
+      let type = m.type || 'photo', media = m.media_url_https, poster = '';
+      if (type !== 'photo') {
+        poster = m.media_url_https;
+        const mp4 = ((m.video_info && m.video_info.variants) || [])
+          .filter(v => v.content_type === 'video/mp4')
+          .sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0))[0];
+        media = mp4 ? mp4.url : poster;
+      }
+      const user = (t.user && t.user.screen_name) || handle;
+      return {
+        id: t.id_str, url: `https://x.com/${user}/status/${t.id_str}`, date: t.created_at || '',
+        type, media, poster, text: String(t.text || '').replace(/https:\/\/t\.co\/\S+/g, '').trim().slice(0, 140),
+      };
+    } catch (_) { return null; }
+  }));
+  const posts = rows.filter(Boolean).sort((a, b) => Date.parse(b.date || 0) - Date.parse(a.date || 0));
+  return { updated: new Date().toISOString(), posts };
 }
 
 /* ---------- YouTube (public channel feed, no API key) ---------- */
